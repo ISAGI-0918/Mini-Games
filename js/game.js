@@ -347,7 +347,7 @@
     state.collectedCount = 0;
     dom.canvas.setAttribute(
       'aria-label',
-      '像素风矿山：蓝天上飘着白云，矿工在草地上操纵绞盘，地下埋着金块、钻石、石头、骨头和神秘袋。当前为第 '
+      '像素风矿山：蓝天上飘着白云，戴着白色头带、身穿紫金 23 号球衣的勒布朗·詹姆斯在草地上操纵绞盘，地下埋着金块、钻石、石头、骨头和神秘袋。当前为第 '
         + (index + 1) + ' 关“' + level.name + '”，目标 ' + level.target + ' 美元，限时 ' + Math.round(state.timeMax) + ' 秒。'
     );
   }
@@ -1169,7 +1169,7 @@
     // 卷筒
     g.drawImage(sprites.winchWheel, 230, 216, 32, 32);
 
-    // 摇把伸向矿工的右手
+    // 摇把伸向勒布朗·詹姆斯的右手
     Art.pixelLine(g, 246, 232, 226, 246, 4, '#2B1A0F');
     Art.pixelLine(g, 246, 232, 226, 246, 2, '#C28A4F');
     g.fillStyle = '#2B1A0F';
@@ -1179,7 +1179,7 @@
     g.fillStyle = '#FFE68A';
     g.fillRect(225, 245, 2, 2);
 
-    // 矿工：24×30 像素网格按 2 倍放大成 48×60
+    // 勒布朗·詹姆斯像素矿工：24×30 网格按 2 倍放大成 48×60，右手正好盖住摇把末端
     g.drawImage(sprites.miner, 180, 200, 48, 60);
   }
 

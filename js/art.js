@@ -168,37 +168,39 @@
       '.HSH......HSH.',
       '.HH........HH.'
     ],
+    // 勒布朗·詹姆斯像素矿工：白色头带、络腮胡、紫金 23 号球衣、黑色护臂和紫金球鞋。
+    // 24×30 网格与原矿工保持同样的画布占位，右手正好落在绞盘摇把上。
     miner: [
-      '........YYYYYYYY........',
-      '.......YYYYYYYYYY.......',
-      '......YYYYYYYYYYYY......',
-      '.....YYYYYYYYYYYYYY.....',
-      '....YYYYYYYYYYYYYYYY....',
-      '....YYYYYYYLLYYYYYYY....',
-      '....YYYYYYYYYYYYYYYY....',
+      '........HHHHHHHH........',
+      '.......HbbbbbbbbH.......',
+      '......HbbbbbbbbbbH......',
       '..HHHHHHHHHHHHHHHHHHHH..',
-      '..HyyyyyyyyyyyyyyyyyyH..',
-      '...HHHHHHHHHHHHHHHHHH...',
-      '..HSSSSSSSSSSSSSSSSSSH..',
-      '..HSSSKKSSSSSSSSKKSSSH..',
-      '..HSSSKKSSSSSSSSKKSSSH..',
-      '..HSSSSSSSSSSSSSSSSSSH..',
-      '..HSSSSSSSNNNNSSSSSSSH..',
-      '...HSSWWWWWWWWWWWWSSH...',
-      '...HSSWWWWwwwwWWWWSSH...',
-      '....HSSWWWWWWWWWWSSH....',
-      '......HHwwwwwwwwHH......',
-      '......RRRRRRRRRRRR......',
-      '.....RRRRRRRRRRRRRR.....',
-      '....RRRRRRRRRRRRRRRR....',
-      '...RRRRRBBBBBBBBRRRRR...',
-      'GGRRRRRBBBBBBBBBBRRRRRGG',
-      'GGRRRRRBBBBBBBBBBRRRRRGG',
-      '..GRRRRBBBBBBBBBBRRRRG..',
-      '......BBBBBBBBBBBB......',
-      '.....BBBBBB..BBBBBB.....',
-      '.....TTTTTT..TTTTTT.....',
-      '....TTTTTTT..TTTTTTT....'
+      '..HWWWWWWWWWWWWWWWWWWH..',
+      '..HwwwwwwwwwwwwwwwwwwH..',
+      '...HSSSSSSSSSSSSSSSSH...',
+      '...HSSSSbbSSSSbbSSSSH...',
+      '...HSSSSKKSSSSKKSSSSH...',
+      '...HSSSSSSSsLSSSSSSSH...',
+      '...HSSBBBBBBBBBBBBSSH...',
+      '...HSBBBBBBHHBBBBBBSH...',
+      '.....HBBBBBBBBBBBBH.....',
+      '....HYYPPPSSSSPPPYYH....',
+      'YYYHYYYYPPPYYPPPYYYYHYYY',
+      'YYYHYYYYYYPYYYYPYYYYHYYY',
+      'PPPHYYYYPPPYYPPPYYYYHPPP',
+      'LSSHYYYYPYYYYYYPYYYYHGGg',
+      'LSSHYYYYPPPYYPPPYYYYHGGg',
+      'LSSHPPPPPPPPPPPPPPPPHGGg',
+      'LSSHYYPPPPPPPPPPPPYYHGGg',
+      'LSSHYYPPPPPPPPPPPPYYHGGg',
+      'GGGHYYPPPPPPPPPPPPYYHGGg',
+      'SSSHYYPPPPP..PPPPPYYHSSS',
+      'SSSHYYPPPPP..PPPPPYYHSSS',
+      '.....HLSSSH..HLSSSH.....',
+      '.....HLSSSH..HLSSSH.....',
+      '.....HPWWPH..HPWWPH.....',
+      '....HYYPYYH..HYYPYYH....',
+      '....HWWWWWH..HWWWWWH....'
     ]
   };
 
@@ -209,10 +211,11 @@
     bag: { H: '#4A2E18', B: '#C99556', S: '#9C6C3B', T: '#6B4226' },
     hook: { H: '#3A2A1C', S: '#C8D4E0', L: '#F5FAFF' },
     miner: {
-      Y: '#F2B631', y: '#C98A20', L: '#FFF1A6', H: '#3B2418',
-      S: '#F2C18E', s: '#D99B6C', K: '#20140F', W: '#F5F1E6',
-      w: '#C9C3B3', R: '#D84B3E', r: '#A8322B', B: '#3568A8',
-      b: '#244775', G: '#8C5A2E', T: '#3A2418', N: '#D99866'
+      H: '#2A140D', b: '#3A2318', B: '#4B2A17',
+      S: '#9A5B2E', s: '#7B4522', L: '#BC7A44', K: '#160B07',
+      W: '#F7F2E6', w: '#CBC4B4',
+      Y: '#F2B631', y: '#C98A20', P: '#5B2A86', p: '#3F1B61',
+      G: '#26201E', g: '#4B4340'
     }
   };
 
