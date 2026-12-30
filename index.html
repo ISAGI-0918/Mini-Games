@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="黄金矿工 · 像素矿山：一款带蓝天白云、像素矿工、五关挑战与矿工商店的 8-bit 风钩爪淘金小游戏。">
+  <meta name="theme-color" content="#081726">
+  <title>黄金矿工 · 像素矿山</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__grid"></div>
+    <div class="backdrop__glow"></div>
+    <div class="backdrop__pixels"></div>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark">
+          <canvas data-icon="brand" width="40" height="40" aria-hidden="true"></canvas>
+        </span>
+        <div class="brand__copy">
+          <h1>黄金矿工</h1>
+          <p>PIXEL GOLD RUSH</p>
+        </div>
+      </div>
+      <div class="top-actions" aria-label="游戏设置">
+        <button id="sound-toggle" class="pixel-btn pixel-btn--icon" type="button" aria-pressed="true" aria-label="音效" title="开关音效 (M)">
+          <svg class="btn-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges">
+            <path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/>
+            <path class="sound-waves" d="M11 5h1v6h-1zM13 3h1v10h-1z" fill="currentColor"/>
+            <path class="sound-mute" d="M11 5h1v1h-1zM13 5h1v1h-1zM12 6h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM12 8h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1z" fill="currentColor"/>
+          </svg>
+          <span class="btn-label">音效</span>
+        </button>
+        <button id="pause-btn" class="pixel-btn pixel-btn--icon" type="button" title="暂停 / 继续 (P)" aria-label="暂停游戏" aria-disabled="true">
+          <svg class="btn-icon icon-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges">
+            <path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/>
+          </svg>
+          <svg class="btn-icon icon-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges">
+            <path d="M4 3h2v10H4zM6 4h2v8H6zM8 5h2v6H8zM10 7h2v2h-2z" fill="currentColor"/>
+          </svg>
+          <span class="btn-label">暂停</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section id="stage" class="stage" aria-label="黄金矿工游戏区域">
+        <canvas id="game-canvas" width="480" height="720" role="img" aria-label="像素风矿山：蓝天上飘着白云，矿工在草地上操纵绞盘，地下埋着金块、钻石、石头、骨头和神秘袋。"></canvas>
+
+        <div class="hud" id="hud" aria-label="游戏状态">
+          <div class="hud-chip hud-chip--level">
+            <span class="hud-kicker">关卡</span>
+            <strong id="hud-level">1 / 5</strong>
+          </div>
+          <div class="hud-chip hud-chip--goal">
+            <div class="goal-line">
+              <span class="goal-label">目标 <b id="hud-target">$650</b></span>
+              <strong class="goal-score" id="hud-score">$0</strong>
+            </div>
+            <div class="goal-track" id="hud-progress-track" role="progressbar" aria-label="本关目标进度" aria-valuemin="0" aria-valuemax="650" aria-valuenow="0">
+              <div class="goal-fill" id="hud-progress"></div>
+            </div>
+          </div>
+          <div class="hud-chip hud-chip--timer" id="hud-timer">
+            <span class="hud-kicker">时间</span>
+            <div class="timer-line"><strong id="hud-time">60</strong><span class="hud-unit">秒</span></div>
+          </div>
+        </div>
+
+        <div id="overlay" class="overlay" hidden></div>
+        <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+      </section>
+
+      <aside class="sidebar" aria-label="任务、操作与图鉴">
+        <section class="panel mission-panel">
+          <div class="panel-head">
+            <h2 id="mission-heading">本关任务</h2>
+            <span class="panel-badge" id="mission-badge">LV.1</span>
+          </div>
+          <p class="mission-name" id="mission-name">第 1 关 · 初探矿脉 · 60 秒</p>
+          <dl class="stat-grid">
+            <div class="stat">
+              <dt id="mission-label-target">目标金额</dt>
+              <dd id="mission-target">$650</dd>
+            </div>
+            <div class="stat">
+              <dt id="mission-label-remaining">剩余矿石</dt>
+              <dd id="mission-remaining">—</dd>
+            </div>
+            <div class="stat">
+              <dt id="mission-label-wallet">我的钱包</dt>
+              <dd id="mission-wallet">$0</dd>
+            </div>
+            <div class="stat">
+              <dt id="mission-label-collected">累计淘金</dt>
+              <dd id="mission-collected">$0</dd>
+            </div>
+          </dl>
+          <p class="mission-tip"><span class="mission-tip__mark" aria-hidden="true">!</span><span id="mission-tip">先拿金块找手感，钻石藏在更深处。</span></p>
+          <p class="record-line"><span class="record-star" aria-hidden="true">★</span><span id="best-record">最佳纪录：暂无，等你来挖第一桶金。</span></p>
+        </section>
+
+        <section class="panel handbook-panel">
+          <div class="panel-head">
+            <h2>矿工手册</h2>
+            <span class="panel-badge panel-badge--alt">HOW TO</span>
+          </div>
+          <ul class="key-list">
+            <li>
+              <span class="key-combo"><kbd>空格</kbd><span class="key-or">/</span><span class="mouse-chip"><i aria-hidden="true"></i>点击</span></span>
+              <span class="key-desc">瞄准时下钩</span>
+            </li>
+            <li>
+              <span class="key-combo"><kbd>P</kbd><span class="key-or">/</span><kbd>Esc</kbd></span>
+              <span class="key-desc">暂停 / 继续</span>
+            </li>
+            <li>
+              <span class="key-combo"><kbd>M</kbd></span>
+              <span class="key-desc">打开 / 关闭音效</span>
+            </li>
+          </ul>
+          <p class="handbook-note"><b>矿工心得：</b>金块越大越沉，收回越慢；钻石又轻又值钱，看到就别放过。</p>
+        </section>
+
+        <section class="panel codex-panel">
+          <div class="panel-head">
+            <h2>矿山图鉴</h2>
+            <span class="panel-badge panel-badge--alt">CODEX</span>
+          </div>
+          <ul class="codex-grid">
+            <li>
+              <canvas data-icon="gold_large" width="40" height="40" aria-hidden="true"></canvas>
+              <span class="codex-name">大金块</span>
+              <b>$350</b>
+            </li>
+            <li>
+              <canvas data-icon="diamond" width="40" height="40" aria-hidden="true"></canvas>
+              <span class="codex-name">钻石</span>
+              <b>$550</b>
+            </li>
+            <li>
+              <canvas data-icon="bag" width="40" height="40" aria-hidden="true"></canvas>
+              <span class="codex-name">神秘袋</span>
+              <b>???</b>
+            </li>
+            <li>
+              <canvas data-icon="gold_small" width="40" height="40" aria-hidden="true"></canvas>
+              <span class="codex-name">小金块</span>
+              <b>$80</b>
+            </li>
+            <li>
+              <canvas data-icon="rock_large" width="40" height="40" aria-hidden="true"></canvas>
+              <span class="codex-name">石头</span>
+              <b>$20 起</b>
+            </li>
+            <li>
+              <canvas data-icon="bone" width="40" height="40" aria-hidden="true"></canvas>
+              <span class="codex-name">骨头</span>
+              <b>$5 起</b>
+            </li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="page-foot">
+      <span>零依赖 · 打开即玩</span>
+      <span class="page-foot__dot" aria-hidden="true"></span>
+      <span>五关挑战 · 矿工商店 · 8-bit 合成音效</span>
+    </footer>
+  </div>
+
+  <noscript>
+    <p class="noscript">这个小游戏需要启用 JavaScript 才能运行。请在浏览器设置中允许 JavaScript 后刷新页面。</p>
+  </noscript>
+
+  <script src="js/core.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
